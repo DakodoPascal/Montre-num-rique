@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Horloge Marion</title>
+  <meta name="description" content="Horloge numérique LCD avec date, jour et température.">
+  <meta name="theme-color" content="#e6e8e4">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="scene">
+    <div class="shelf"></div>
+    <div class="cabinet"><i></i><i></i><i></i></div>
+    <div class="table"><div class="leg"></div></div>
+    <div class="book"></div>
+
+    <section class="clock" aria-label="Horloge numérique">
+      <div class="bamboo"></div>
+      <h1 class="engraving" id="name" title="Touchez pour changer le nom">Marion</h1>
+
+      <div class="lcd" id="lcd" title="Touchez pour le rétroéclairage">
+        <svg id="screen" viewBox="0 0 945 610" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Affichage LCD">
+          <!-- Séparateurs -->
+          <g class="rules">
+            <line x1="14" y1="375" x2="931" y2="375"/>
+            <line x1="370" y1="375" x2="370" y2="602"/>
+            <line x1="665" y1="375" x2="665" y2="602"/>
+          </g>
+
+          <!-- Libellés -->
+          <g class="labels">
+            <text x="108" y="418">DATE</text>
+            <text x="275" y="418">MOIS</text>
+            <text x="517" y="418">JOUR</text>
+            <text x="786" y="418">TEMP</text>
+          </g>
+
+          <!-- Icônes radio-pilotée -->
+          <g class="ink icon-radio" id="antenna" transform="translate(878 186)">
+            <path d="M-22 -14 a30 30 0 0 1 44 0" fill="none" stroke-width="5" stroke-linecap="round"/>
+            <path d="M-14 -5 a19 19 0 0 1 28 0" fill="none" stroke-width="5" stroke-linecap="round"/>
+            <path d="M-6 4 a8 8 0 0 1 12 0" fill="none" stroke-width="5" stroke-linecap="round"/>
+            <polygon points="0,10 -9,56 9,56"/>
+          </g>
+          <g class="ink" transform="translate(425 292)">
+            <path d="M-18 -14 a26 26 0 0 0 0 28" fill="none" stroke-width="4" stroke-linecap="round"/>
+            <path d="M-10 -8 a14 14 0 0 0 0 16" fill="none" stroke-width="4" stroke-linecap="round"/>
+            <circle r="5"/>
+            <path d="M18 -14 a26 26 0 0 1 0 28" fill="none" stroke-width="4" stroke-linecap="round"/>
+            <path d="M10 -8 a14 14 0 0 1 0 16" fill="none" stroke-width="4" stroke-linecap="round"/>
+          </g>
+
+          <!-- Points de la date et de la température -->
+          <circle class="ink" cx="190" cy="563" r="7"/>
+          <circle class="ink" cx="864" cy="563" r="6"/>
+          <!-- Symbole ° -->
+          <circle class="ink-ring" cx="902" cy="452" r="9"/>
+
+          <g id="digits"></g>
+        </svg>
+      </div>
+
+      <svg class="logo" viewBox="0 0 120 64" aria-hidden="true">
+        <path d="M14 52 C 40 46, 70 36, 112 14" fill="none" stroke="#111" stroke-width="3.2" stroke-linecap="round"/>
+        <ellipse cx="14" cy="52" rx="10" ry="9" fill="#111"/>
+        <g fill="#111">
+          <circle cx="34" cy="38" r="3.6"/><rect x="36.5" y="22" width="2" height="16"/>
+          <circle cx="58" cy="30" r="3.6"/><rect x="60.5" y="14" width="2" height="16"/>
+          <circle cx="82" cy="22" r="3.6"/><rect x="84.5" y="6" width="2" height="16"/>
+          <path d="M36.5 22 q10 -2 24 -8 v4 q-12 5 -24 8z"/>
+        </g>
+        <path d="M24 6 q8 0 8 8 q0 7 -8 7 q-6 0 -6 -6 q0 -5 5 -5" fill="none" stroke="#111" stroke-width="2"/>
+      </svg>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
