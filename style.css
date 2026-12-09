@@ -1,0 +1,162 @@
+:root {
+  --table-h: 36vh;
+  --w: min(92vw, 80vh, 840px);
+  --lcd-bg: #98a38f;
+  --lcd-ink: #1a1e19;
+  --wood-1: #e2b87c;
+  --wood-2: #d4a15f;
+}
+@supports (height: 100dvh) {
+  :root { --table-h: 36dvh; --w: min(92vw, 80dvh, 840px); }
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  background: #e5e7e3;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+/* ---------- Décor : mur, étagère, meuble, table ---------- */
+.scene {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, rgba(0,0,0,.05), rgba(255,255,255,0) 40%),
+    linear-gradient(180deg, #eceeea 0%, #dcdfda 100%);
+}
+
+.table {
+  position: absolute;
+  left: -12%;
+  right: -12%;
+  bottom: 0;
+  height: var(--table-h);
+  border-radius: 55% 55% 0 0 / 14% 14% 0 0;
+  background:
+    repeating-linear-gradient(176deg, rgba(150,96,40,.05) 0 2px, rgba(255,255,255,0) 2px 9px),
+    linear-gradient(180deg, #efc891 0%, #e9bb7c 35%, #e2ac68 62%, #d89c58 63%, #e4b373 100%);
+  box-shadow: inset 0 3px 0 rgba(255,255,255,.35);
+}
+.table .leg {
+  position: absolute;
+  right: 22%;
+  bottom: 0;
+  width: 15%;
+  height: 22%;
+  background: linear-gradient(90deg, #d9a465, #e8bd83 50%, #cf9a5b);
+  border-radius: 16px 16px 0 0;
+}
+
+.book {
+  position: absolute;
+  left: 0;
+  bottom: calc(var(--table-h) * .56);
+  width: 17%;
+  height: 9%;
+  background: #f0b9a6;
+  transform: skewY(-9deg);
+  border-radius: 6px 12px 0 0;
+  box-shadow: 0 6px 10px rgba(0,0,0,.12);
+}
+
+/* ---------- Horloge ---------- */
+.clock {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--table-h) - 3.2%);
+  width: var(--w);
+  aspect-ratio: 1225 / 905;
+  transform: translateX(-50%);
+  border-radius: 6.5% / 8.5%;
+  background: #f6f6f3;
+  filter: drop-shadow(0 12px 14px rgba(110,70,20,.28));
+}
+
+.bamboo {
+  position: absolute;
+  inset: 1% .9% 1.5% 1.5%;
+  border-radius: 6% / 8%;
+  background:
+    repeating-linear-gradient(0deg,
+      rgba(158,102,40,.17) 0 1px, rgba(255,255,255,0) 1px 4px,
+      rgba(255,236,196,.20) 4px 5px, rgba(255,255,255,0) 5px 9px),
+    repeating-linear-gradient(90deg, rgba(120,75,25,.06) 0 3px, rgba(255,255,255,0) 3px 40px),
+    linear-gradient(180deg, #e8be82, #dfb072 50%, #e3b678);
+  box-shadow: inset 0 0 0 1px rgba(160,105,45,.35), inset 0 2px 3px rgba(255,255,255,.5);
+}
+
+.engraving {
+  position: absolute;
+  top: 6.2%;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  font-weight: 500;
+  font-size: calc(var(--w) * .052);
+  letter-spacing: .02em;
+  color: #b9774b;
+  text-shadow: 0 1px 0 rgba(255,235,200,.75), 0 -1px 0 rgba(120,60,25,.25);
+}
+
+.lcd {
+  position: absolute;
+  left: 11.8%;
+  top: 16%;
+  width: 77%;
+  height: 67.4%;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.07), rgba(0,0,0,.05)),
+    var(--lcd-bg);
+  box-shadow:
+    inset 0 4px 7px rgba(0,0,0,.38),
+    inset 3px 0 5px rgba(0,0,0,.18),
+    0 0 0 3px rgba(255,235,195,.55);
+  transition: background .25s;
+  cursor: pointer;
+}
+.lcd.backlit { --lcd-bg: #b9d1a8; }
+
+#screen { width: 100%; height: 100%; display: block; }
+
+.rules line { stroke: var(--lcd-ink); stroke-width: 3; }
+.labels text {
+  fill: var(--lcd-ink);
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  font-size: 34px;
+  font-weight: 600;
+  text-anchor: middle;
+  letter-spacing: .5px;
+}
+.ink { fill: var(--lcd-ink); stroke: var(--lcd-ink); }
+.ink-ring { fill: none; stroke: var(--lcd-ink); stroke-width: 5; }
+.icon-radio { opacity: 1; }
+
+/* segments */
+#digits polygon { fill: var(--lcd-ink); opacity: .035; transition: opacity .08s; }
+#digits polygon.on { opacity: .95; }
+#digits circle { fill: var(--lcd-ink); transition: opacity .15s; }
+#digits circle.off { opacity: .08; }
+
+.credit {
+  position: absolute;
+  top: 86.2%;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  font-weight: 500;
+  font-size: calc(var(--w) * .034);
+  letter-spacing: .02em;
+  color: #000;
+  text-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #digits polygon, #digits circle, .lcd { transition: none; }
+}
